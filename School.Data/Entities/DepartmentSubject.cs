@@ -5,14 +5,14 @@ namespace School.Data.Entities
 {
     public class DepartmentSubject
     {
-        [Key, Column(Order = 0)]
+        [Key]
+        public int Id { get; set; }
+
         public int DepartmentId { get; set; }
 
         [ForeignKey("DepartmentId")]
         public virtual Department Department { get; set; }
 
-
-        [Key, Column(Order = 1)]
         public int SubjectId { get; set; }
 
         [ForeignKey("SubjectId")]

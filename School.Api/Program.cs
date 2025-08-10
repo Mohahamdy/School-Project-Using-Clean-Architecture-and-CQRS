@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using School.Infrastructure.Context;
+
 namespace School.Api
 {
     public class Program
@@ -12,6 +15,12 @@ namespace School.Api
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            // Register the DbContext with dependency injection
+            builder.Services.AddDbContext<ApplicationDBContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DbConnection"));
+            });
 
             var app = builder.Build();
 
