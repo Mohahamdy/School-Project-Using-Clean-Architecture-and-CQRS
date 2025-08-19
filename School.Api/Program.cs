@@ -1,6 +1,8 @@
-
 using Microsoft.EntityFrameworkCore;
+using School.Core;
+using School.Infrastructure;
 using School.Infrastructure.Context;
+using School.Service;
 
 namespace School.Api
 {
@@ -21,6 +23,15 @@ namespace School.Api
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DbConnection"));
             });
+
+            #region Dependency Injection
+
+            builder.Services
+                .AddInfrastructureDependencies()
+                .AddServiceDependencies()
+                .AddCoreDependencies(); 
+                
+            #endregion
 
             var app = builder.Build();
 
